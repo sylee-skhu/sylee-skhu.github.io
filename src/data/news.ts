@@ -8,6 +8,12 @@ export interface NewsItem {
 /** Newest first. To add news, prepend an entry. */
 export const news: NewsItem[] = [
   {
+    date: "2026-09-08",
+    type: "publication",
+    en: "“Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery” was accepted to SCIS&ISIS 2026 (Tokyo, Japan).",
+    ko: "「Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery」 논문이 SCIS&ISIS 2026 (일본 도쿄)에 발표 논문으로 채택되었습니다.",
+  },
+  {
     date: "2026-07-21",
     type: "publication",
     en: "“StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise” was accepted to the Journal of Korean Institute of Communications and Information Sciences (J-KICS).",
