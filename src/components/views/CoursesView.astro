@@ -1,12 +1,25 @@
 ---
 import { type Lang, useTranslations, pick } from "../../i18n/ui";
-import { courses } from "../../data/courses";
+import { courses, type Term } from "../../data/courses";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Sort key for a term label like "2026 Fall" (year * 10 + season order).
+const SEASON_ORDER: Record<string, number> = { spring: 1, summer: 2, fall: 3, autumn: 3, winter: 4 };
+function termKey(term: Term): number {
+  const m = term.term.en.match(/(\d{4})\s*(\w+)/);
+  if (!m) return -Infinity;
+  return Number(m[1]) * 10 + (SEASON_ORDER[m[2].toLowerCase()] ?? 0);
+}
+// Only the most recent term (determined from the data, not list position) is open.
+const latestIndex = courses.reduce(
+  (best, term, i) => (termKey(term) > termKey(courses[best]) ? i : best),
+  0,
+);
 ---
 
 <div class="page-header">
@@ -15,11 +28,14 @@ const t = useTranslations(lang);
 </div>
 
 {
-  courses.map((term) => (
-    <section class="section">
-      <div class="section-head">
+  courses.map((term, i) => (
+    <details class="term" open={i === latestIndex}>
+      <summary class="term-head">
         <h2>{pick(term.term, lang)}</h2>
-      </div>
+        <span class="term-count">
+          {t("courses.count").replace("{n}", String(term.items.length))}
+        </span>
+      </summary>
       <ul class="course-list">
         {term.items.map((c) => (
           <li>
@@ -28,14 +44,60 @@ const t = useTranslations(lang);
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   ))
 }
 
 <style>
+  .term {
+    margin-top: 1.25rem;
+  }
+  .term[open] {
+    margin-bottom: 2rem;
+  }
+  .term-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .term-head::-webkit-details-marker {
+    display: none;
+  }
+  .term-head::before {
+    content: "";
+    flex-shrink: 0;
+    align-self: center;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+  .term[open] > .term-head::before {
+    transform: rotate(45deg);
+  }
+  .term-head h2 {
+    margin: 0;
+  }
+  .term-head:hover h2,
+  .term-head:focus-visible h2 {
+    color: var(--accent);
+  }
+  .term-count {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
   .course-list {
     list-style: none;
-    margin: 0;
+    margin: 0.5rem 0 0;
     padding: 0;
   }
   .course-list li {
