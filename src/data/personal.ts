@@ -13,6 +13,9 @@ const PB: Localized = { en: "Personal Best", ko: "개인 최고기록" };
 
 /** Newest first. Just drop one source image in src/assets/personal/ and add an entry. */
 export const personal: PersonalItem[] = [
+  { title: { en: "Full Marathon", ko: "풀 마라톤" }, category: "running", date: "2026-11-22", image: "261122_FULL.png" },
+  { title: { en: "10K", ko: "10K" }, category: "running", date: "2026-11-08", image: "261108_10K.png" },
+  { title: { en: "Full Marathon", ko: "풀 마라톤" }, category: "running", date: "2026-03-15", image: "260315_FULL.png" },
   { title: { en: "Half Marathon", ko: "하프 마라톤" }, subtitle: PB, category: "running", date: "2025-11-16", image: "251116_HALF.jpg" },
   { title: { en: "Full Marathon", ko: "풀 마라톤" }, subtitle: PB, category: "running", date: "2025-03-16", image: "250316_FULL.jpg" },
   { title: { en: "Full Marathon", ko: "풀 마라톤" }, category: "running", date: "2024-11-03", image: "241103_FULL.png" },
