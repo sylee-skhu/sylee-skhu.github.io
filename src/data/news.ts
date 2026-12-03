@@ -10,8 +10,8 @@ export const news: NewsItem[] = [
   {
     date: "2026-12-01",
     type: "publication",
-    en: "“SSRTrack: Single-Shot Referring Multi-Object Tracking” was accepted to AAAI 2027.",
-    ko: "「SSRTrack: Single-Shot Referring Multi-Object Tracking」 논문이 AAAI 2027에 발표 논문으로 채택되었습니다.",
+    en: "“SSRTrack: Single-Shot Referring Multi-Object Tracking” was accepted to AAAI 2027 (Montreal, Canada).",
+    ko: "「SSRTrack: Single-Shot Referring Multi-Object Tracking」 논문이 AAAI 2027 (캐나다 몬트리올)에 발표 논문으로 채택되었습니다.",
   },
   {
     date: "2026-09-08",
