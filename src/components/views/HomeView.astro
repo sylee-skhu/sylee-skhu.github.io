@@ -39,6 +39,14 @@ const bio = pick(site.bio, lang);
   </figure>
 </section>
 
+<section class="section">
+  <div class="section-head">
+    <h2>{t("home.news")}</h2>
+    <a href={localizedPath("/news", lang)}>{t("home.viewAllNews")}</a>
+  </div>
+  <NewsList items={recentNews} lang={lang} />
+</section>
+
 {
   research.length > 0 && (
     <section class="section">
@@ -68,14 +76,6 @@ const bio = pick(site.bio, lang);
     </section>
   )
 }
-
-<section class="section">
-  <div class="section-head">
-    <h2>{t("home.news")}</h2>
-    <a href={localizedPath("/news", lang)}>{t("home.viewAllNews")}</a>
-  </div>
-  <NewsList items={recentNews} lang={lang} />
-</section>
 
 <style>
   .hero {
