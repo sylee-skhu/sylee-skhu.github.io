@@ -33,6 +33,8 @@ export default defineConfig({
   ),
   integrations: [
     sitemap({
+      // /people only redirects to the home page.
+      filter: (page) => !/\/people\/?$/.test(page),
       i18n: {
         defaultLocale: "en",
         locales: { en: "en", ko: "ko" },

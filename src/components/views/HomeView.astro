@@ -24,6 +24,11 @@ const bio = pick(site.bio, lang);
     <p class="hero-sub">{pick(site.role, lang)} · {pick(site.affiliation, lang)}</p>
     {bio.map((para) => <p class="hero-bio" set:html={para} />)}
     <SocialLinks lang={lang} />
+    <p class="hero-join">
+      <span class="hero-join-label">{t("people.join")}</span>
+      <a href="/recruit.html">{t("people.recruitCta")}</a>
+      <a href="/program.html">{t("people.programCta")}</a>
+    </p>
   </div>
   <figure class="hero-figure">
     <Image src={profile} width={360} alt={pick(site.name, lang)} />
@@ -67,6 +72,17 @@ const bio = pick(site.bio, lang);
   }
   .hero-bio {
     font-size: 0.98rem;
+  }
+  .hero-join {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin: 1.1rem 0 0;
+    font-size: 0.92rem;
+  }
+  .hero-join-label {
+    color: var(--text-muted);
+    font-weight: 600;
   }
   .hero-figure {
     margin: 0;

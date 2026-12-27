@@ -1,9 +1,4 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PeopleView from "../../components/views/PeopleView.astro";
-const lang = "ko" as const;
+// The lab page is closed; send old links home. Its content is kept in PeopleView.astro and data/people.ts.
+return Astro.redirect("/ko", 301);
 ---
-
-<BaseLayout lang={lang} section="people">
-  <PeopleView lang={lang} />
-</BaseLayout>
