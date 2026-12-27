@@ -2,7 +2,8 @@ import type { Localized } from "../i18n/ui";
 
 /**
  * Patents, shown on the research outputs page and the home page timeline.
- * To add a patent, add an entry here.
+ * Granted patents only: leave out applications that are still pending. To add a
+ * patent, add an entry here.
  */
 export interface Patent {
   key: string;
@@ -11,10 +12,11 @@ export interface Patent {
   inventors: string[];
   /** First filing (YYYY-MM); places the patent on the timeline. */
   filed: string;
-  /** First grant (YYYY-MM), or the filing date while pending; places it on the outputs page. */
+  /** First grant (YYYY-MM); places it on the outputs page. */
   date: string;
+  /** Where it is granted. */
   countries: Localized;
-  /** Patent or application numbers with their status. */
+  /** Granted patent numbers. */
   numbers: Localized;
   href?: string;
 }
@@ -26,10 +28,10 @@ export const patents: Patent[] = [
     inventors: ["Heungwoo Han", "Moogeun Song", "Sangyun Lee", "Yujung Lee"],
     filed: "2020-12",
     date: "2026-01",
-    countries: { en: "Korea, USA", ko: "한국, 미국" },
+    countries: { en: "USA", ko: "미국" },
     numbers: {
-      en: "US 12,515,346 B2 (granted Jan. 2026), KR 10-2020-0172983 (filed Dec. 2020)",
-      ko: "미국 US 12,515,346 B2 (2026년 1월 등록), 한국 10-2020-0172983 (2020년 12월 출원)",
+      en: "US 12,515,346 B2 (granted Jan. 2026)",
+      ko: "미국 US 12,515,346 B2 (2026년 1월 등록)",
     },
     href: "https://patents.google.com/patent/US12515346B2/en",
   },
