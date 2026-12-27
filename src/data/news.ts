@@ -34,8 +34,8 @@ export const news: NewsItem[] = [
   {
     date: "2026-08-01",
     type: "appointment",
-    en: "Appointed Director of the Industry-Academic Cooperation Foundation, Dean of Research and Information Systems, and Director of the University Library at Sungkonghoe University.",
-    ko: "성공회대학교 산학협력단장, 연구정보처장, 중앙도서관장으로 보직 발령되었습니다.",
+    en: "Appointed Director of the Industry-Academic Cooperation Foundation, Dean of Research and Information Systems, and Director of the University Library at Sungkonghoe University (term: Aug 2026 – Jul 2028).",
+    ko: "성공회대학교 산학협력단장, 연구정보처장, 중앙도서관장으로 보직 발령되었습니다 (임기: 2026년 8월 ~ 2028년 7월).",
   },
   {
     date: "2026-07-21",
@@ -52,8 +52,8 @@ export const news: NewsItem[] = [
   {
     date: "2026-05-13",
     type: "appointment",
-    en: "Appointed Associate Director of the Field Practice Support Center at Sungkonghoe University.",
-    ko: "성공회대학교 현장실습지원센터 부센터장으로 보직 발령되었습니다.",
+    en: "Appointed Associate Director of the Field Practice Support Center at Sungkonghoe University (term: May 2026 – Jul 2026).",
+    ko: "성공회대학교 현장실습지원센터 부센터장으로 보직 발령되었습니다 (임기: 2026년 5월 ~ 2026년 7월).",
   },
   {
     date: "2026-01-18",
@@ -70,8 +70,8 @@ export const news: NewsItem[] = [
   {
     date: "2025-09-01",
     type: "appointment",
-    en: "Appointed Associate Dean of Academic Affairs and Associate Director of the Center for Teaching and Learning at Sungkonghoe University.",
-    ko: "성공회대학교 교무부처장, 교수학습개발센터 부센터장으로 보직 발령되었습니다.",
+    en: "Appointed Associate Dean of Academic Affairs and Associate Director of the Center for Teaching and Learning at Sungkonghoe University (term: Sep 2025 – Jul 2026).",
+    ko: "성공회대학교 교무부처장, 교수학습개발센터 부센터장으로 보직 발령되었습니다 (임기: 2025년 9월 ~ 2026년 7월).",
   },
   {
     date: "2025-09-01",
@@ -94,8 +94,8 @@ export const news: NewsItem[] = [
   {
     date: "2025-03-01",
     type: "appointment",
-    en: "Appointed Chair of the Department of Artificial Intelligence Convergence, Graduate School, at Sungkonghoe University.",
-    ko: "성공회대학교 일반대학원 인공지능융합학과장으로 보직 발령되었습니다.",
+    en: "Appointed Chair of the Department of Artificial Intelligence Convergence, Graduate School, at Sungkonghoe University (term: Mar 2025 – Aug 2025).",
+    ko: "성공회대학교 일반대학원 인공지능융합학과장으로 보직 발령되었습니다 (임기: 2025년 3월 ~ 2025년 8월).",
   },
   {
     date: "2024-12-17",
@@ -136,8 +136,8 @@ export const news: NewsItem[] = [
   {
     date: "2023-09-01",
     type: "appointment",
-    en: "Appointed Head of the Division of Future Convergence at Sungkonghoe University.",
-    ko: "성공회대학교 미래융합학부장으로 보직 발령되었습니다.",
+    en: "Appointed Head of the Division of Future Convergence at Sungkonghoe University (term: Sep 2023 – Feb 2024).",
+    ko: "성공회대학교 미래융합학부장으로 보직 발령되었습니다 (임기: 2023년 9월 ~ 2024년 2월).",
   },
   {
     date: "2023-05-01",
@@ -172,8 +172,8 @@ export const news: NewsItem[] = [
   {
     date: "2022-02-01",
     type: "appointment",
-    en: "Appointed Head of the Artificial Intelligence Major and Director of the Information and Communication Research Institute at Sungkonghoe University.",
-    ko: "성공회대학교 인공지능전공주임, 정보통신연구소장으로 보직 발령되었습니다.",
+    en: "Appointed Head of the Artificial Intelligence Major (term: Feb 2022 – Aug 2025) and Director of the Information and Communication Research Institute (term: Feb 2022 – Feb 2024) at Sungkonghoe University.",
+    ko: "성공회대학교 인공지능전공주임 (임기: 2022년 2월 ~ 2025년 8월), 정보통신연구소장 (임기: 2022년 2월 ~ 2024년 2월)으로 보직 발령되었습니다.",
   },
   {
     date: "2021-09-01",
