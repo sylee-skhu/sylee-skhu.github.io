@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import type { Publication } from "../lib/bibtex";
 import { getPublicationImage } from "../lib/images";
 import { selfName } from "../data/site";
-import { type Lang, useTranslations, ui } from "../i18n/ui";
+import { type Lang, useTranslations, pick, ui } from "../i18n/ui";
 
 interface Props {
   pub: Publication;
@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 const img = getPublicationImage(pub.preview);
 const typeLabel = (ui[lang] as Record<string, string>)[`pubtype.${pub.pubType}`];
 const meta = [
-  pub.venue,
+  pick(pub.venue, lang),
   pub.volume ? `vol. ${pub.volume}` : null,
   pub.pages ? `pp. ${pub.pages}` : null,
   pub.year || null,

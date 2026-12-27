@@ -62,11 +62,10 @@ const inBib = new Set(publications.map((p) => p.title.toLowerCase()));
 const entries: Entry[] = [
   ...publications.map((p) => {
     const month = monthIndex(p.month) || paperMonths[p.key];
-    const venue = venueNames[p.key];
     return paper(
       month ? `${p.year}-${String(month).padStart(2, "0")}` : String(p.year),
       p.title,
-      venue ? pick(venue, lang) : p.venue,
+      pick(venueNames[p.key] ?? p.venue, lang),
       p.links[0]?.href,
     );
   }),

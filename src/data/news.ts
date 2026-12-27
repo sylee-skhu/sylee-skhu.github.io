@@ -5,7 +5,13 @@ export interface NewsItem {
   ko: string;
 }
 
-/** Newest first. To add news, prepend an entry. */
+/**
+ * Newest first. To add news, prepend an entry.
+ *
+ * Venue names: conferences are "ABBR YEAR (City, Country)"; journals are the
+ * full official name with no leading "the" and no abbreviation. Korean text
+ * uses the Korean name of journals that have one (venue_ko in papers.bib).
+ */
 export const news: NewsItem[] = [
   {
     date: "2026-12-26",
@@ -40,8 +46,8 @@ export const news: NewsItem[] = [
   {
     date: "2026-07-21",
     type: "publication",
-    en: "“StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise” was accepted to the Journal of Korean Institute of Communications and Information Sciences (J-KICS).",
-    ko: "「StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise」 논문이 한국통신학회 논문지 (J-KICS)에 게재 승인되었습니다.",
+    en: "“StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise” was accepted to Journal of Korean Institute of Communications and Information Sciences.",
+    ko: "「StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise」 논문이 한국통신학회 논문지에 게재 승인되었습니다.",
   },
   {
     date: "2026-07-01",
@@ -70,8 +76,8 @@ export const news: NewsItem[] = [
   {
     date: "2025-09-26",
     type: "publication",
-    en: "“StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks” was accepted to the International Journal of Control, Automation, and Systems (IJCAS).",
-    ko: "「StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks」 논문이 International Journal of Control, Automation, and Systems (IJCAS)에 게재 승인되었습니다.",
+    en: "“StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks” was accepted to International Journal of Control, Automation and Systems.",
+    ko: "「StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks」 논문이 International Journal of Control, Automation and Systems에 게재 승인되었습니다.",
   },
   {
     date: "2025-09-01",
@@ -94,8 +100,8 @@ export const news: NewsItem[] = [
   {
     date: "2025-05-19",
     type: "publication",
-    en: "“Feature Refinement with Vision State Space Modules for Tiny Object Detection” was accepted to the Journal of Institute of Control, Robotics and Systems (ICROS).",
-    ko: "「Feature Refinement with Vision State Space Modules for Tiny Object Detection」 논문이 제어·로봇·시스템학회 논문지 (ICROS)에 게재 승인되었습니다.",
+    en: "“Feature Refinement with Vision State Space Modules for Tiny Object Detection” was accepted to Journal of Institute of Control, Robotics and Systems.",
+    ko: "「Feature Refinement with Vision State Space Modules for Tiny Object Detection」 논문이 제어·로봇·시스템학회 논문지에 게재 승인되었습니다.",
   },
   {
     date: "2025-03-01",
@@ -106,8 +112,8 @@ export const news: NewsItem[] = [
   {
     date: "2024-12-17",
     type: "publication",
-    en: "“DeepCampus: A Campus Tour Mobile Application Using Deep Learning-Based Vision Technologies” was accepted to the Transactions of the Korean Institute of Electrical Engineers (KIEE).",
-    ko: "「DeepCampus: A Campus Tour Mobile Application Using Deep Learning-Based Vision Technologies」 논문이 대한전기학회 논문지 (KIEE)에 게재 승인되었습니다.",
+    en: "“DeepCampus: A Campus Tour Mobile Application Using Deep Learning-Based Vision Technologies” was accepted to Transactions of the Korean Institute of Electrical Engineers.",
+    ko: "「DeepCampus: A Campus Tour Mobile Application Using Deep Learning-Based Vision Technologies」 논문이 전기학회 논문지에 게재 승인되었습니다.",
   },
   {
     date: "2024-11-11",
@@ -118,8 +124,8 @@ export const news: NewsItem[] = [
   {
     date: "2024-11-01",
     type: "publication",
-    en: "“Deep Learning-Based Wildfire Prediction Using Satellite Imagery” was accepted to KIIS Fall Conference 2024 (Gangneung, Korea).",
-    ko: "「Deep Learning-Based Wildfire Prediction Using Satellite Imagery」 논문이 KIIS Fall Conference 2024 (대한민국 강릉)에 발표 논문으로 채택되었습니다.",
+    en: "“Deep Learning-Based Wildfire Prediction Using Satellite Imagery” was accepted to KIIS 2024 (Gangneung, Korea).",
+    ko: "「Deep Learning-Based Wildfire Prediction Using Satellite Imagery」 논문이 KIIS 2024 (대한민국 강릉)에 발표 논문으로 채택되었습니다.",
   },
   {
     date: "2024-08-01",
@@ -166,14 +172,14 @@ export const news: NewsItem[] = [
   {
     date: "2023-04-14",
     type: "publication",
-    en: "“D-TSM: Discriminative Temporal Shift Module for Action Recognition” was accepted to UR 2023 (Hawaii, USA).",
-    ko: "「D-TSM: Discriminative Temporal Shift Module for Action Recognition」 논문이 UR 2023 (미국 하와이)에 발표 논문으로 채택되었습니다.",
+    en: "“D-TSM: Discriminative Temporal Shift Module for Action Recognition” was accepted to UR 2023 (Honolulu, USA).",
+    ko: "「D-TSM: Discriminative Temporal Shift Module for Action Recognition」 논문이 UR 2023 (미국 호놀룰루)에 발표 논문으로 채택되었습니다.",
   },
   {
     date: "2022-10-17",
     type: "publication",
-    en: "“Extended Siamese Convolutional Neural Networks for Discriminative Feature Learning” was accepted to the International Journal of Fuzzy Logic and Intelligent Systems (IJFIS).",
-    ko: "「Extended Siamese Convolutional Neural Networks for Discriminative Feature Learning」 논문이 International Journal of Fuzzy Logic and Intelligent Systems (IJFIS)에 게재 승인되었습니다.",
+    en: "“Extended Siamese Convolutional Neural Networks for Discriminative Feature Learning” was accepted to International Journal of Fuzzy Logic and Intelligent Systems.",
+    ko: "「Extended Siamese Convolutional Neural Networks for Discriminative Feature Learning」 논문이 International Journal of Fuzzy Logic and Intelligent Systems에 게재 승인되었습니다.",
   },
   {
     date: "2022-08-01",
