@@ -25,12 +25,17 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  redirects: Object.fromEntries(
-    formerProjectPages.flatMap((slug) => [
-      [`/projects/${slug}`, "/projects"],
-      [`/ko/projects/${slug}`, "/ko/projects"],
-    ]),
-  ),
+  redirects: {
+    // Former address of the research outputs page.
+    "/publications": "/research-outputs",
+    "/ko/publications": "/ko/research-outputs",
+    ...Object.fromEntries(
+      formerProjectPages.flatMap((slug) => [
+        [`/projects/${slug}`, "/projects"],
+        [`/ko/projects/${slug}`, "/ko/projects"],
+      ]),
+    ),
+  },
   integrations: [
     sitemap({
       i18n: {

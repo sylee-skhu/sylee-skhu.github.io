@@ -1,15 +1,16 @@
 ---
 import { type Lang, useTranslations, ui } from "../../i18n/ui";
 import PublicationItem from "../PublicationItem.astro";
-import { getPublications, groupByYear, countByType } from "../../lib/bibtex";
+import { getOutputs, groupByYear, countByType } from "../../lib/bibtex";
 import bibRaw from "../../data/papers.bib?raw";
+import { patents } from "../../data/patents";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const pubs = getPublications(bibRaw);
+const pubs = getOutputs(bibRaw, patents);
 const groups = groupByYear(pubs);
 const counts = countByType(pubs);
 const L = ui[lang] as Record<string, string>;
@@ -20,6 +21,7 @@ const filters = [
   { key: "domestic_journal", label: L["pubtype.domestic_journal"], count: counts.domestic_journal },
   { key: "intl_conf", label: L["pubtype.intl_conf"], count: counts.intl_conf },
   { key: "domestic_conf", label: L["pubtype.domestic_conf"], count: counts.domestic_conf },
+  { key: "patent", label: L["pubtype.patent"], count: counts.patent },
 ].filter((f) => f.key === "all" || f.count > 0);
 ---
 

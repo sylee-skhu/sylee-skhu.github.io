@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import OutputsView from "../components/views/OutputsView.astro";
+const lang = "en" as const;
+---
+
+<BaseLayout lang={lang} section="outputs">
+  <OutputsView lang={lang} />
+</BaseLayout>
