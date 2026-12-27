@@ -9,7 +9,7 @@
  * Recognized custom fields:
  *   pub_type = {intl_journal | domestic_journal | intl_conf | domestic_conf}
  *   pdf      = {filename.pdf}   (file placed in /public/pdf/) or a full URL
- *   selected = {true}          (also surfaced on the home page)
+ *   selected = {true}          (kept for reference; not shown separately)
  *   preview  = {image.jpg}     (thumbnail in /src/assets/publications/)
  */
 
@@ -118,7 +118,7 @@ const MONTHS: Record<string, number> = {
   jul: 7, july: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12,
 };
 
-function monthIndex(month?: string): number {
+export function monthIndex(month?: string): number {
   if (!month) return 0;
   const key = month.toLowerCase().slice(0, 3);
   return MONTHS[key] ?? 0;
