@@ -20,6 +20,12 @@ export const news: NewsItem[] = [
     ko: "「SSRTrack: Single-Shot Referring Multi-Object Tracking」 논문이 AAAI 2027 (캐나다 몬트리올)에 발표 논문으로 채택되었습니다.",
   },
   {
+    date: "2026-11-16",
+    type: "publication",
+    en: "“Unsupervised Learning for Social Behavioral Segmentation Using Relational Interaction Features” was accepted to KSC 2026 (Gyeongju, Korea).",
+    ko: "「Unsupervised Learning for Social Behavioral Segmentation Using Relational Interaction Features」 논문이 KSC 2026 (대한민국 경주)에 발표 논문으로 채택되었습니다.",
+  },
+  {
     date: "2026-09-08",
     type: "publication",
     en: "“Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery” was accepted to SCIS&ISIS 2026 (Tokyo, Japan).",
@@ -78,6 +84,12 @@ export const news: NewsItem[] = [
     type: "publication",
     en: "“Making MambaVision Temporal: Leveraging TSM for Efficient Video Understanding” was accepted to ICEIC 2025 (Osaka, Japan).",
     ko: "「Making MambaVision Temporal: Leveraging TSM for Efficient Video Understanding」 논문이 ICEIC 2025 (일본 오사카)에 발표 논문으로 채택되었습니다.",
+  },
+  {
+    date: "2024-11-01",
+    type: "publication",
+    en: "“Deep Learning-Based Wildfire Prediction Using Satellite Imagery” was accepted to KIIS Fall Conference 2024 (Gangneung, Korea).",
+    ko: "「Deep Learning-Based Wildfire Prediction Using Satellite Imagery」 논문이 KIIS Fall Conference 2024 (대한민국 강릉)에 발표 논문으로 채택되었습니다.",
   },
   {
     date: "2024-08-01",
