@@ -1,6 +1,6 @@
 export interface NewsItem {
   date: string; // YYYY-MM-DD
-  type: "publication" | "project";
+  type: "publication" | "project" | "appointment";
   en: string;
   ko: string;
 }
@@ -32,6 +32,12 @@ export const news: NewsItem[] = [
     ko: "「Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery」 논문이 SCIS&ISIS 2026 (일본 도쿄)에 발표 논문으로 채택되었습니다.",
   },
   {
+    date: "2026-08-01",
+    type: "appointment",
+    en: "Appointed Director of the Industry-Academic Cooperation Foundation, Dean of Research and Information Systems, and Director of the University Library at Sungkonghoe University.",
+    ko: "성공회대학교 산학협력단장, 연구정보처장, 중앙도서관장으로 보직 발령되었습니다.",
+  },
+  {
     date: "2026-07-21",
     type: "publication",
     en: "“StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise” was accepted to the Journal of Korean Institute of Communications and Information Sciences (J-KICS).",
@@ -54,6 +60,12 @@ export const news: NewsItem[] = [
     type: "publication",
     en: "“StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks” was accepted to the International Journal of Control, Automation, and Systems (IJCAS).",
     ko: "「StoneGAT: A Robust Fall Detection Framework via Skeleton-aware Graph Attention Networks」 논문이 International Journal of Control, Automation, and Systems (IJCAS)에 게재 승인되었습니다.",
+  },
+  {
+    date: "2025-09-01",
+    type: "appointment",
+    en: "Appointed Associate Dean of Academic Affairs at Sungkonghoe University.",
+    ko: "성공회대학교 교무부처장으로 보직 발령되었습니다.",
   },
   {
     date: "2025-09-01",
@@ -138,5 +150,11 @@ export const news: NewsItem[] = [
     type: "project",
     en: "A new project on AI integration technology for comprehensive context-aware multiple object tracking began, supported by the Ministry of Science and ICT / NRF.",
     ko: "새 연구과제 「포괄적 맥락 인식 기반 다중 물체 추적을 위한 AI 통합 기술 연구」를 시작했습니다 (지원: 과학기술정보통신부/한국연구재단).",
+  },
+  {
+    date: "2021-09-01",
+    type: "appointment",
+    en: "Joined the Division of Future Convergence at Sungkonghoe University as an Assistant Professor.",
+    ko: "성공회대학교 미래융합학부 조교수로 임용되었습니다.",
   },
 ];
