@@ -196,9 +196,12 @@ const tabs = ["all", "career", "research", "course", "hobby"];
                       <section class="tl-group" data-tab={g.tab}>
                         <h4>{t(`timeline.${g.kind}` as UIKey)}</h4>
                         <ul>
-                          {g.items.map((e) => (
+                          {g.items.map((e, i) => (
                             <li class:list={{ far: e.under }}>
-                              <span class="tl-when">{e.when}</span>
+                              <span class="tl-when">
+                                {/* A repeated month stays for screen readers only. */}
+                                <span class:list={{ repeat: e.when === g.items[i - 1]?.when }}>{e.when}</span>
+                              </span>
                               <span>
                                 {e.href ? (
                                   <a href={e.href} target="_blank" rel="noopener noreferrer">
@@ -420,6 +423,14 @@ const tabs = ["all", "career", "research", "course", "hobby"];
     color: var(--text-muted);
     font-size: 0.88rem;
     line-height: 24px;
+  }
+  .tl-when .repeat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .tl-group a {
     color: inherit;
