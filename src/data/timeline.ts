@@ -1,8 +1,8 @@
 import type { Localized } from "../i18n/ui";
 
 /**
- * Hand-kept entries for the home page timeline. Papers (papers.bib), projects,
- * courses and hobbies are read from their own data files, so only what those
+ * Hand-kept entries for the home page timeline. Papers (papers.bib), patents,
+ * projects, courses and hobbies are read from their own data files, so only what those
  * files do not cover belongs here. Dates are YYYY-MM.
  */
 export interface Milestone {
@@ -17,12 +17,6 @@ export interface TimelinePaper {
   date: string;
   title: string;
   venue: Localized;
-}
-
-export interface Patent {
-  date: string;
-  title: string;
-  countries: Localized;
 }
 
 const award: Localized = {
@@ -115,7 +109,7 @@ export const milestones: Milestone[] = [
 export const phdPapersBefore = 2020;
 
 /**
- * Papers shown on the timeline but not on the publications page. An accepted
+ * Papers shown on the timeline but not on the research outputs page. An accepted
  * paper drops out of this list by itself once its title is in papers.bib.
  */
 export const timelinePapers: TimelinePaper[] = [
@@ -209,16 +203,3 @@ export const paperMonths: Record<string, number> = {
   lee2022extended: 12,
   LEE2017182: 9,
 };
-
-export const patents: Patent[] = [
-  {
-    date: "2020-12",
-    title: "Robot and Method for Controlling Thereof",
-    countries: { en: "Korea", ko: "한국" },
-  },
-  {
-    date: "2018-08",
-    title: "Method of Assisting Autonomous Vehicle and Apparatus Therefor",
-    countries: { en: "Korea, China, Europe, USA", ko: "한국, 중국, 유럽, 미국" },
-  },
-];
