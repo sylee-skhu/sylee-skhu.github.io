@@ -94,7 +94,7 @@ export const news: NewsItem[] = [
   {
     date: "2025-03-01",
     type: "appointment",
-    en: "Appointed Chair of the Department of Artificial Intelligence Convergence, Graduate School, at Sungkonghoe University (term: Mar 2025 – Aug 2025).",
+    en: "Appointed Chair of the Department of Applied Artificial Intelligence, Graduate School, at Sungkonghoe University (term: Mar 2025 – Aug 2025).",
     ko: "성공회대학교 일반대학원 인공지능융합학과장으로 보직 발령되었습니다 (임기: 2025년 3월 ~ 2025년 8월).",
   },
   {
