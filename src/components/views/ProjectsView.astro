@@ -1,6 +1,6 @@
 ---
 import { type Lang, useTranslations } from "../../i18n/ui";
-import ProjectCard from "../ProjectCard.astro";
+import ProjectList from "../ProjectList.astro";
 import { projects } from "../../data/projects";
 
 interface Props {
@@ -23,11 +23,7 @@ const completed = projects.filter((p) => p.status === "completed");
       <div class="section-head">
         <h2>{t("projects.ongoing")}</h2>
       </div>
-      <div class="grid-cards">
-        {ongoing.map((p) => (
-          <ProjectCard project={p} lang={lang} />
-        ))}
-      </div>
+      <ProjectList projects={ongoing} lang={lang} />
     </section>
   )
 }
@@ -38,19 +34,7 @@ const completed = projects.filter((p) => p.status === "completed");
       <div class="section-head">
         <h2>{t("projects.completed")}</h2>
       </div>
-      <div class="grid-cards">
-        {completed.map((p) => (
-          <ProjectCard project={p} lang={lang} />
-        ))}
-      </div>
+      <ProjectList projects={completed} lang={lang} />
     </section>
   )
 }
-
-<style>
-  .grid-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 1rem;
-  }
-</style>
