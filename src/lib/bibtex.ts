@@ -7,13 +7,13 @@
  * `src/data/papers.bib` — no other code changes are needed.
  *
  * Recognized custom fields:
- *   pub_type = {intl_journal | domestic_journal | intl_conf | domestic_conf | patent}
+ *   pub_type = {intl_journal | domestic_journal | intl_conf | domestic_conf}
  *   pdf      = {filename.pdf}   (file placed in /public/pdf/) or a full URL
  *   selected = {true}          (also surfaced on the home page)
  *   preview  = {image.jpg}     (thumbnail in /src/assets/publications/)
  */
 
-export type PubType = "intl_journal" | "domestic_journal" | "intl_conf" | "domestic_conf" | "patent";
+export type PubType = "intl_journal" | "domestic_journal" | "intl_conf" | "domestic_conf";
 
 export interface Publication {
   key: string;
@@ -130,7 +130,6 @@ function normalizePubType(raw: string | undefined, entryType: string): PubType {
   if (v === "domestic_journal" || v === "national_journal") return "domestic_journal";
   if (v === "intl_conf" || v === "intl_conference" || v === "international_conference") return "intl_conf";
   if (v === "domestic_conf" || v === "domestic_conference" || v === "national_conference") return "domestic_conf";
-  if (v === "patent") return "patent";
   // Fall back to inference from the BibTeX entry type.
   const e = entryType.toLowerCase();
   const isConf = e.includes("proceedings") || e === "conference";
@@ -264,7 +263,6 @@ export function countByType(pubs: Publication[]): Record<PubType, number> {
     domestic_journal: 0,
     intl_conf: 0,
     domestic_conf: 0,
-    patent: 0,
   };
   for (const p of pubs) counts[p.pubType]++;
   return counts;

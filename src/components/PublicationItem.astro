@@ -37,18 +37,16 @@ const meta = [
   </div>
   <div class="pub-body">
     <h3 class="pub-title">{pub.title}</h3>
-    {
-      pub.authors.length > 0 && (
-        <p class="pub-authors">
-          {pub.authors.map((a, i) => (
-            <span class={a === selfName ? "self" : undefined}>
-              {a}
-              {i < pub.authors.length - 1 ? ", " : ""}
-            </span>
-          ))}
-        </p>
-      )
-    }
+    <p class="pub-authors">
+      {
+        pub.authors.map((a, i) => (
+          <span class={a === selfName ? "self" : undefined}>
+            {a}
+            {i < pub.authors.length - 1 ? ", " : ""}
+          </span>
+        ))
+      }
+    </p>
     <p class="pub-venue">{meta}</p>
     <div class="pub-links">
       <span class="tag tag-muted">{typeLabel}</span>
