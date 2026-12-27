@@ -257,6 +257,7 @@ function patentToPublication(p: Patent): Publication {
     year,
     month: Object.keys(MONTHS).find((name) => MONTHS[name] === month),
     selected: false,
+    preview: p.preview,
     links: p.href ? [{ label: "Google Patents", href: p.href }] : [],
   };
 }

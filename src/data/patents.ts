@@ -19,6 +19,8 @@ export interface Patent {
   /** Granted patent numbers. */
   numbers: Localized;
   href?: string;
+  /** Representative drawing in /src/assets/publications/. */
+  preview?: string;
 }
 
 export const patents: Patent[] = [
@@ -34,6 +36,7 @@ export const patents: Patent[] = [
       ko: "미국 US 12,515,346 B2 (2026년 1월 등록), 한국 10-2964651 (2026년 5월 등록)",
     },
     href: "https://patents.google.com/patent/US12515346B2/en",
+    preview: "robot_patent.png",
   },
   {
     key: "autonomous-vehicle-assist",
@@ -47,5 +50,6 @@ export const patents: Patent[] = [
       ko: "미국 US 11,208,115 B2 (2021년 12월 등록), 한국 10-2479493 (2022년 12월 등록), 중국 CN 112585051 B (2024년 5월 등록), 유럽 EP 3810474 B1 (2024년 10월 등록)",
     },
     href: "https://patents.google.com/patent/US11208115B2/en",
+    preview: "autonomous_vehicle_patent.png",
   },
 ];
