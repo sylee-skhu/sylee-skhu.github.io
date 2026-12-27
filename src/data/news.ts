@@ -1,6 +1,6 @@
 export interface NewsItem {
   date: string; // YYYY-MM-DD
-  type: "publication" | "project" | "appointment";
+  type: "publication" | "project" | "appointment" | "award";
   en: string;
   ko: string;
 }
@@ -42,6 +42,12 @@ export const news: NewsItem[] = [
     type: "publication",
     en: "“StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise” was accepted to the Journal of Korean Institute of Communications and Information Sciences (J-KICS).",
     ko: "「StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise」 논문이 한국통신학회 논문지 (J-KICS)에 게재 승인되었습니다.",
+  },
+  {
+    date: "2026-07-01",
+    type: "award",
+    en: "Received the Outstanding Faculty Award for Performance Evaluation from Sungkonghoe University.",
+    ko: "성공회대학교 업적평가 우수교원상을 수상했습니다.",
   },
   {
     date: "2026-07-01",
@@ -123,6 +129,12 @@ export const news: NewsItem[] = [
   },
   {
     date: "2024-07-01",
+    type: "award",
+    en: "Received the Outstanding Faculty Award for Performance Evaluation from Sungkonghoe University.",
+    ko: "성공회대학교 업적평가 우수교원상을 수상했습니다.",
+  },
+  {
+    date: "2024-07-01",
     type: "project",
     en: "A new project on real-time video-AI monitoring of hazardous situations for industrial workers began, supported by the Ministry of SMEs and Startups / TIPA (Korea).",
     ko: "새 연구과제 「영상 AI 기반 산업현장 작업자 위험상황 실시간 모니터링 기술」을 시작했습니다 (지원: 중소벤처기업부/중소기업기술정보진흥원).",
@@ -138,6 +150,12 @@ export const news: NewsItem[] = [
     type: "appointment",
     en: "Appointed Head of the Division of Future Convergence at Sungkonghoe University (term: Sep 2023 – Feb 2024).",
     ko: "성공회대학교 미래융합학부장으로 보직 발령되었습니다 (임기: 2023년 9월 ~ 2024년 2월).",
+  },
+  {
+    date: "2023-07-01",
+    type: "award",
+    en: "Received the Outstanding Faculty Award for Performance Evaluation from Sungkonghoe University.",
+    ko: "성공회대학교 업적평가 우수교원상을 수상했습니다.",
   },
   {
     date: "2023-05-01",
