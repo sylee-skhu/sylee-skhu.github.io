@@ -1,0 +1,513 @@
+---
+import { type Lang, type UIKey, useTranslations, pick } from "../i18n/ui";
+import { getPublications, monthIndex } from "../lib/bibtex";
+import bibRaw from "../data/papers.bib?raw";
+import { projects } from "../data/projects";
+import { courses } from "../data/courses";
+import { personal } from "../data/personal";
+import {
+  milestones,
+  timelinePapers,
+  venueNames,
+  paperMonths,
+  patents,
+  phdPapersBefore,
+  type Milestone,
+} from "../data/timeline";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Kind = "papers" | "patents" | "projects" | "courses" | "hobbies";
+
+interface Entry {
+  kind: Kind;
+  /** YYYY, YYYY-MM or YYYY-MM-DD; also the sort key. */
+  date: string;
+  /** Label in the date column. */
+  when: string;
+  title: string;
+  titleLang?: Lang;
+  sub?: string;
+  href?: string;
+  game?: boolean;
+  /** Milestone this entry is listed under, instead of its own year. */
+  under?: Milestone;
+}
+
+const byId = (id: string) => milestones.find((m) => m.id === id);
+const dots = (date: string) => date.replace("-", ".");
+const span = (m: Milestone) =>
+  m.end && `${dots(m.start)}\u00a0–\u00a0${m.end === "present" ? t("common.present") : dots(m.end)}`;
+const monthLabel = (date: string) => {
+  const month = Number(date.slice(5, 7));
+  if (!month) return "";
+  return lang === "ko" ? `${month}월` : new Date(2000, month - 1).toLocaleString("en", { month: "short" });
+};
+
+const phd = byId("phd");
+const samsung = byId("samsung");
+
+const paper = (date: string, title: string, sub: string, href?: string): Entry => {
+  const under = Number(date.slice(0, 4)) < phdPapersBefore ? phd : undefined;
+  return { kind: "papers", date, when: under ? dots(date) : monthLabel(date), title, sub, href, under };
+};
+
+const publications = getPublications(bibRaw);
+const inBib = new Set(publications.map((p) => p.title.toLowerCase()));
+
+const entries: Entry[] = [
+  ...publications.map((p) => {
+    const month = monthIndex(p.month) || paperMonths[p.key];
+    const venue = venueNames[p.key];
+    return paper(
+      month ? `${p.year}-${String(month).padStart(2, "0")}` : String(p.year),
+      p.title,
+      venue ? pick(venue, lang) : p.venue,
+      p.links[0]?.href,
+    );
+  }),
+  ...timelinePapers
+    .filter((p) => !inBib.has(p.title.toLowerCase()))
+    .map((p) => paper(p.date, p.title, pick(p.venue, lang))),
+  ...patents.map(
+    (p): Entry => ({
+      kind: "patents",
+      date: p.date,
+      when: samsung ? dots(p.date) : monthLabel(p.date),
+      title: p.title,
+      sub: pick(p.countries, lang),
+      under: samsung,
+    }),
+  ),
+  ...projects.map((p): Entry => {
+    const date = p.period.slice(0, 7).replace(".", "-");
+    return {
+      kind: "projects",
+      date,
+      when: monthLabel(date),
+      title: pick(p.title, lang),
+      sub: `${pick(p.funder, lang)} · ${p.period.replace(/ – /, "\u00a0–\u00a0")}`,
+    };
+  }),
+  ...courses.map((c): Entry => {
+    const [year, season] = c.term.en.split(" ");
+    const names = c.items.map((i) => i.name.replace(/^(인턴십)\d$/, "$1"));
+    return {
+      kind: "courses",
+      date: `${year}-${season === "Spring" ? "03" : "09"}`,
+      when: pick(c.term, lang).split(" ")[1],
+      title: [...new Set(names)].join(", "),
+      titleLang: "ko",
+    };
+  }),
+  ...personal.map(
+    (h): Entry => ({
+      kind: "hobbies",
+      date: h.date,
+      when: monthLabel(h.date),
+      title: [h.event && pick(h.event, lang), [pick(h.title, lang), h.time ?? (h.rank && pick(h.rank, lang))].filter(Boolean).join(" ")]
+        .filter(Boolean)
+        .join(lang === "ko" ? " " : " · "),
+      game: h.category === "game",
+      sub: h.subtitle && pick(h.subtitle, lang),
+    }),
+  ),
+];
+
+const newestFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+const yearOf = (e: Entry) => (e.under?.start ?? e.date).slice(0, 4);
+
+const noun = (n: number, one: string, many: string, ko: string) =>
+  lang === "ko" ? ko.replace("#", String(n)) : `${n} ${n === 1 ? one : many}`;
+const summarize = (list: Entry[]) => {
+  const n = (kind: Kind) => list.filter((e) => e.kind === kind && !e.game).length;
+  const games = list.filter((e) => e.game).length;
+  return [
+    n("papers") && noun(n("papers"), "paper", "papers", "논문 #편"),
+    n("patents") && noun(n("patents"), "patent", "patents", "특허 #건"),
+    n("projects") && noun(n("projects"), "new project", "new projects", "새 연구과제 #건"),
+    n("courses") && noun(n("courses"), "semester of teaching", "semesters of teaching", "강의 #학기"),
+    n("hobbies") && noun(n("hobbies"), "race", "races", "달리기 #회"),
+    games && noun(games, "game", "games", "게임 #건"),
+  ]
+    .filter(Boolean)
+    .join(", ");
+};
+
+const groupOrder: Kind[] = ["papers", "patents", "projects", "courses", "hobbies"];
+const tabOf: Record<Kind, string> = {
+  papers: "research",
+  patents: "research",
+  projects: "research",
+  courses: "course",
+  hobbies: "hobby",
+};
+
+const allYears = [...milestones.map((m) => m.start.slice(0, 4)), ...entries.map(yearOf)];
+const years = [...new Set(allYears)].sort(newestFirst).map((year) => {
+  const list = entries.filter((e) => yearOf(e) === year).sort((a, b) => newestFirst(a.date, b.date));
+  const big = milestones
+    .filter((m) => m.start.startsWith(year))
+    .sort((a, b) => newestFirst(a.start, b.start))
+    .map((m) => ({ ...m, holds: list.some((e) => e.under === m) }));
+  const groups = groupOrder
+    .map((kind) => ({ kind, tab: tabOf[kind], items: list.filter((e) => e.kind === kind) }))
+    .filter((g) => g.items.length > 0);
+  const tabs = [...new Set([...(big.length ? ["career"] : []), ...groups.map((g) => g.tab)])];
+  return { year, big, groups, tabs, summary: summarize(list) };
+});
+
+const tabs = ["all", "career", "research", "course", "hobby"];
+---
+
+<div class="timeline" data-tab="all">
+  <div class="tl-pick" role="group" aria-label={t("timeline.filter")}>
+    {
+      tabs.map((tab) => (
+        <button type="button" data-pick={tab} aria-pressed={tab === "all" ? "true" : "false"}>
+          {t(`timeline.${tab}` as UIKey)}
+        </button>
+      ))
+    }
+  </div>
+  <ol class="tl-years">
+    {
+      years.map(({ year, big, groups, tabs, summary }) => (
+        <li class="tl-year" data-has={tabs.join(" ")}>
+          <h3>{year}</h3>
+          <div class="tl-body">
+            {big.map((m) => (
+              <p class:list={["tl-big", { holds: m.holds }]}>
+                {pick(m.title, lang)} {m.end && <small>{span(m)}</small>}
+              </p>
+            ))}
+            {groups.length > 0 && (
+              <>
+                <button class="tl-more" type="button" aria-expanded="false" aria-controls={`tl-${year}`}>
+                  {summary}
+                </button>
+                <div class="tl-fold" id={`tl-${year}`}>
+                  <div>
+                    {groups.map((g) => (
+                      <section class="tl-group" data-tab={g.tab}>
+                        <h4>{t(`timeline.${g.kind}` as UIKey)}</h4>
+                        <ul>
+                          {g.items.map((e) => (
+                            <li class:list={{ far: e.under }}>
+                              <span class="tl-when">{e.when}</span>
+                              <span>
+                                {e.href ? (
+                                  <a href={e.href} target="_blank" rel="noopener noreferrer">
+                                    {e.title}
+                                  </a>
+                                ) : (
+                                  <span lang={e.titleLang}>{e.title}</span>
+                                )}
+                                {e.sub && <small>{e.sub}</small>}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+<noscript>
+  <style is:inline>
+    .tl-pick,
+    .tl-more {
+      display: none !important;
+    }
+    .tl-fold {
+      grid-template-rows: 1fr !important;
+      visibility: visible !important;
+    }
+  </style>
+</noscript>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".timeline")) {
+    root.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement;
+      const pick = target.closest<HTMLElement>("[data-pick]");
+      if (pick) {
+        root.dataset.tab = pick.dataset.pick;
+        root
+          .querySelectorAll("[data-pick]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(b === pick)));
+        return;
+      }
+      if (root.dataset.tab !== "all" || !target.closest(".tl-more, h3")) return;
+      const more = target.closest(".tl-year")?.querySelector(".tl-more");
+      more?.setAttribute("aria-expanded", String(more.getAttribute("aria-expanded") !== "true"));
+    });
+  }
+</script>
+
+<style>
+  .timeline {
+    --rail: 80px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+  }
+  .tl-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .tl-pick button {
+    height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tl-pick button:not([aria-pressed="true"]):hover {
+    color: var(--text);
+  }
+  .tl-pick [aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .tl-years {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .tl-years::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--rail) + 6px);
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-year {
+    position: relative;
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    column-gap: 50px;
+    padding-bottom: 20px;
+  }
+  .tl-year::before {
+    content: "";
+    position: absolute;
+    left: var(--rail);
+    top: 15px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .tl-year h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 44px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-body {
+    padding-top: 8px;
+  }
+  .tl-big {
+    margin: 0 0 2px;
+    font-weight: 650;
+    font-size: 1.06rem;
+  }
+  .tl-big small {
+    margin-left: 6px;
+    font-size: 0.86rem;
+    font-weight: 450;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-more {
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.92rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tl-more:hover {
+    color: var(--accent);
+  }
+  .tl-more::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-left: 9px;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-3px) rotate(45deg);
+  }
+  .tl-more[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+  }
+  .tl-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.28s,
+      visibility 0.28s;
+  }
+  .tl-more[aria-expanded="true"] + .tl-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .tl-fold > div {
+    overflow: hidden;
+    min-width: 0;
+  }
+  .tl-group {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .tl-group:first-child {
+    margin-top: 8px;
+  }
+  .tl-group h4 {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 34px;
+    color: var(--accent);
+  }
+  .tl-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tl-group li {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 5px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .tl-group li.far {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .tl-when {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 24px;
+  }
+  .tl-group a {
+    color: inherit;
+  }
+  .tl-group a:hover {
+    color: var(--accent);
+  }
+  .tl-group small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+  }
+
+  /* A chosen topic: show only that topic, already unfolded. */
+  .timeline[data-tab="career"] .tl-year:not([data-has~="career"]),
+  .timeline[data-tab="research"] .tl-year:not([data-has~="research"]),
+  .timeline[data-tab="course"] .tl-year:not([data-has~="course"]),
+  .timeline[data-tab="hobby"] .tl-year:not([data-has~="hobby"]),
+  .timeline[data-tab="career"] .tl-fold,
+  .timeline:not([data-tab="all"]) .tl-more,
+  .timeline[data-tab="research"] .tl-group:not([data-tab="research"]),
+  .timeline[data-tab="course"] .tl-group:not([data-tab="course"]),
+  .timeline[data-tab="hobby"] .tl-group:not([data-tab="hobby"]),
+  .timeline[data-tab="research"] .tl-big:not(.holds),
+  .timeline[data-tab="course"] .tl-big,
+  .timeline[data-tab="hobby"] .tl-big,
+  .timeline[data-tab="course"] h4,
+  .timeline[data-tab="hobby"] h4 {
+    display: none;
+  }
+  .timeline:not([data-tab="all"]) .tl-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: none;
+  }
+  .timeline:not([data-tab="all"]) .tl-group:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .timeline[data-tab="course"] .tl-group,
+  .timeline[data-tab="hobby"] .tl-group {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .timeline[data-tab="course"] .tl-group:not([data-tab="course"]),
+  .timeline[data-tab="hobby"] .tl-group:not([data-tab="hobby"]) {
+    display: none;
+  }
+
+  @media (max-width: 560px) {
+    .timeline {
+      --rail: 60px;
+    }
+    .tl-pick {
+      gap: 2px;
+    }
+    .tl-pick button {
+      padding: 0 13px;
+    }
+    .tl-year {
+      grid-template-columns: 52px minmax(0, 1fr);
+      column-gap: 34px;
+    }
+    .tl-year h3 {
+      font-size: 1.18rem;
+    }
+    .tl-big {
+      margin-bottom: 6px;
+    }
+    .tl-big small {
+      display: block;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .tl-group {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 8px 0 10px;
+    }
+    .tl-group h4 {
+      line-height: 28px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-fold {
+      transition: none;
+    }
+  }
+</style>
