@@ -7,7 +7,7 @@ import { site } from "../data/site";
 
 interface Props {
   lang: Lang;
-  section: "home" | "publications" | "projects" | "people" | "courses" | "news" | "hobbies" | "research";
+  section: "home" | "outputs" | "projects" | "people" | "courses" | "news" | "hobbies" | "research";
   title?: string;
   description?: string;
 }
@@ -18,7 +18,7 @@ const t = useTranslations(lang);
 const navKey = {
   home: "nav.home",
   research: "nav.research",
-  publications: "nav.publications",
+  outputs: "nav.outputs",
   projects: "nav.projects",
   people: "nav.people",
   courses: "nav.courses",

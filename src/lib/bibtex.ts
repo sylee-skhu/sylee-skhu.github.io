@@ -19,8 +19,9 @@
  */
 
 import type { Localized } from "../i18n/ui";
+import type { Patent } from "../data/patents";
 
-export type PubType = "intl_journal" | "domestic_journal" | "intl_conf" | "domestic_conf";
+export type PubType = "intl_journal" | "domestic_journal" | "intl_conf" | "domestic_conf" | "patent";
 
 export interface Publication {
   key: string;
@@ -243,12 +244,37 @@ function toPublication(e: BibEntry): Publication {
   };
 }
 
+/** Present a patent as a publication, so that both share one list. */
+function patentToPublication(p: Patent): Publication {
+  const [year, month] = p.date.split("-").map(Number);
+  return {
+    key: p.key,
+    type: "patent",
+    pubType: "patent",
+    title: p.title,
+    authors: p.inventors,
+    venue: p.numbers,
+    year,
+    month: Object.keys(MONTHS).find((name) => MONTHS[name] === month),
+    selected: false,
+    links: p.href ? [{ label: "Google Patents", href: p.href }] : [],
+  };
+}
+
+const newestFirst = (a: Publication, b: Publication) =>
+  b.year - a.year || monthIndex(b.month) - monthIndex(a.month);
+
+/** Papers and patents together, newest first. */
+export function getOutputs(bib: string, patents: Patent[]): Publication[] {
+  return [...getPublications(bib), ...patents.map(patentToPublication)].sort(newestFirst);
+}
+
 /** Parse the bib source into publications, newest first. */
 export function getPublications(bib: string): Publication[] {
   return parseBibtex(bib)
     .filter((e) => e.key && e.fields.title)
     .map(toPublication)
-    .sort((a, b) => b.year - a.year || monthIndex(b.month) - monthIndex(a.month));
+    .sort(newestFirst);
 }
 
 /** Group publications by year (descending), preserving in-year order. */
@@ -270,6 +296,7 @@ export function countByType(pubs: Publication[]): Record<PubType, number> {
     domestic_journal: 0,
     intl_conf: 0,
     domestic_conf: 0,
+    patent: 0,
   };
   for (const p of pubs) counts[p.pubType]++;
   return counts;
