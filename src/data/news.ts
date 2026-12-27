@@ -50,6 +50,12 @@ export const news: NewsItem[] = [
     ko: "새 연구과제 「멀티모달 비전 기반 행동 모방 AI 로봇 제어 생성 및 정밀도/정확도 고도화 시뮬레이션 솔루션 개발」를 시작했습니다 (지원: 중소벤처기업부/중소기업기술정보진흥원).",
   },
   {
+    date: "2026-05-13",
+    type: "appointment",
+    en: "Appointed Associate Director of the Field Practice Support Center at Sungkonghoe University.",
+    ko: "성공회대학교 현장실습지원센터 부센터장으로 보직 발령되었습니다.",
+  },
+  {
     date: "2026-01-18",
     type: "publication",
     en: "“Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoiréing” was accepted to ICASSP 2026 (Barcelona, Spain).",
@@ -64,8 +70,8 @@ export const news: NewsItem[] = [
   {
     date: "2025-09-01",
     type: "appointment",
-    en: "Appointed Associate Dean of Academic Affairs at Sungkonghoe University.",
-    ko: "성공회대학교 교무부처장으로 보직 발령되었습니다.",
+    en: "Appointed Associate Dean of Academic Affairs and Associate Director of the Center for Teaching and Learning at Sungkonghoe University.",
+    ko: "성공회대학교 교무부처장, 교수학습개발센터 부센터장으로 보직 발령되었습니다.",
   },
   {
     date: "2025-09-01",
@@ -84,6 +90,12 @@ export const news: NewsItem[] = [
     type: "publication",
     en: "“Feature Refinement with Vision State Space Modules for Tiny Object Detection” was accepted to the Journal of Institute of Control, Robotics and Systems (ICROS).",
     ko: "「Feature Refinement with Vision State Space Modules for Tiny Object Detection」 논문이 제어·로봇·시스템학회 논문지 (ICROS)에 게재 승인되었습니다.",
+  },
+  {
+    date: "2025-03-01",
+    type: "appointment",
+    en: "Appointed Chair of the Department of Artificial Intelligence Convergence, Graduate School, at Sungkonghoe University.",
+    ko: "성공회대학교 일반대학원 인공지능융합학과장으로 보직 발령되었습니다.",
   },
   {
     date: "2024-12-17",
@@ -122,6 +134,12 @@ export const news: NewsItem[] = [
     ko: "「Making TSM Better: Preserving Foundational Philosophy for Efficient Action Recognition」 논문이 ICT Express에 게재 승인되었습니다.",
   },
   {
+    date: "2023-09-01",
+    type: "appointment",
+    en: "Appointed Head of the Division of Future Convergence at Sungkonghoe University.",
+    ko: "성공회대학교 미래융합학부장으로 보직 발령되었습니다.",
+  },
+  {
     date: "2023-05-01",
     type: "project",
     en: "A new project, “Development of Core Technology for Preventing Identity Theft,” began, supported by SECUCHART GLOBAL Co., Ltd.",
@@ -150,6 +168,12 @@ export const news: NewsItem[] = [
     type: "project",
     en: "A new project on AI integration technology for comprehensive context-aware multiple object tracking began, supported by the Ministry of Science and ICT / NRF.",
     ko: "새 연구과제 「포괄적 맥락 인식 기반 다중 물체 추적을 위한 AI 통합 기술 연구」를 시작했습니다 (지원: 과학기술정보통신부/한국연구재단).",
+  },
+  {
+    date: "2022-02-01",
+    type: "appointment",
+    en: "Appointed Head of the Artificial Intelligence Major and Director of the Information and Communication Research Institute at Sungkonghoe University.",
+    ko: "성공회대학교 인공지능전공주임, 정보통신연구소장으로 보직 발령되었습니다.",
   },
   {
     date: "2021-09-01",
