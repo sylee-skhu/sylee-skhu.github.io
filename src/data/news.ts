@@ -8,6 +8,12 @@ export interface NewsItem {
 /** Newest first. To add news, prepend an entry. */
 export const news: NewsItem[] = [
   {
+    date: "2026-12-26",
+    type: "publication",
+    en: "“SEDT: Spectrally Empowered Demoiréing Transformer With Window-Level Frequency-Domain Modulation” was accepted to IEEE Access.",
+    ko: "「SEDT: Spectrally Empowered Demoiréing Transformer With Window-Level Frequency-Domain Modulation」 논문이 IEEE Access에 게재 승인되었습니다.",
+  },
+  {
     date: "2026-12-01",
     type: "publication",
     en: "“SSRTrack: Single-Shot Referring Multi-Object Tracking” was accepted to AAAI 2027 (Montreal, Canada).",
