@@ -154,7 +154,7 @@ export const news: NewsItem[] = [
   {
     date: "2021-09-01",
     type: "appointment",
-    en: "Joined the Division of Future Convergence at Sungkonghoe University as an Assistant Professor.",
-    ko: "성공회대학교 미래융합학부 조교수로 임용되었습니다.",
+    en: "Appointed Assistant Professor at Sungkonghoe University.",
+    ko: "성공회대학교 조교수로 임용되었습니다.",
   },
 ];
