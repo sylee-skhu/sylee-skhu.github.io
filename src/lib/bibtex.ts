@@ -10,8 +10,15 @@
  *   pub_type = {intl_journal | domestic_journal | intl_conf | domestic_conf}
  *   pdf      = {filename.pdf}   (file placed in /public/pdf/) or a full URL
  *   selected = {true}          (kept for reference; not shown separately)
+ *   venue_ko = {한국어 이름}    (venue shown on Korean pages; omit if it has none)
  *   preview  = {image.jpg}     (thumbnail in /src/assets/publications/)
+ *
+ * Venue names (journal / booktitle): the full official name without a leading
+ * "The", year or edition number. Conferences end with "(ABBR)"; journals carry
+ * no abbreviation.
  */
+
+import type { Localized } from "../i18n/ui";
 
 export type PubType = "intl_journal" | "domestic_journal" | "intl_conf" | "domestic_conf";
 
@@ -21,7 +28,7 @@ export interface Publication {
   pubType: PubType;
   title: string;
   authors: string[];
-  venue: string;
+  venue: Localized;
   year: number;
   month?: string;
   pages?: string;
@@ -216,14 +223,14 @@ function buildLinks(f: Record<string, string>): { label: string; href: string }[
 function toPublication(e: BibEntry): Publication {
   const f = e.fields;
   const venue = clean(f.journal || f.booktitle || f.publisher || "");
-  const pages = f.pages ? clean(f.pages).replace(/--/g, "–") : undefined;
+  const pages = f.pages ? clean(f.pages).replace(/-+/g, "–") : undefined;
   return {
     key: e.key,
     type: e.type.toLowerCase(),
     pubType: normalizePubType(f.pub_type, e.type),
     title: clean(f.title || "Untitled"),
     authors: splitAuthors(f.author),
-    venue,
+    venue: { en: venue, ko: f.venue_ko ? clean(f.venue_ko) : venue },
     year: parseInt(clean(f.year || "0"), 10) || 0,
     month: f.month ? clean(f.month) : undefined,
     pages,

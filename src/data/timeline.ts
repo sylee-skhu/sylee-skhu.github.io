@@ -133,8 +133,8 @@ export const timelinePapers: TimelinePaper[] = [
     date: "2026-07",
     title: "StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise",
     venue: {
-      en: "Journal of Korean Institute of Communications and Information Sciences (J-KICS) · Accepted",
-      ko: "한국통신학회 논문지 (J-KICS) · 게재 승인",
+      en: "Journal of Korean Institute of Communications and Information Sciences · Accepted",
+      ko: "한국통신학회 논문지 · 게재 승인",
     },
   },
   {
@@ -162,7 +162,7 @@ export const timelinePapers: TimelinePaper[] = [
     title: "Circuit Modeling and Simulation for Thermoelectric Cooling System using Condensed Water",
     venue: {
       en: "Journal of Korean Institute of Intelligent Systems",
-      ko: "Journal of Korean Institute of Intelligent Systems",
+      ko: "한국지능시스템학회 논문지",
     },
   },
   {
@@ -175,7 +175,7 @@ export const timelinePapers: TimelinePaper[] = [
     title: "Fuzzy Disturbance Observer based Multiple Sliding Surface Control of Nonlinear Systems with Mismatched Disturbance",
     venue: {
       en: "Journal of Korean Institute of Intelligent Systems",
-      ko: "Journal of Korean Institute of Intelligent Systems",
+      ko: "한국지능시스템학회 논문지",
     },
   },
   {
@@ -199,8 +199,8 @@ export const venueNames: Record<string, Localized> = {
   sedt: { en: "ICASSP 2026 (Barcelona, Spain)", ko: "ICASSP 2026 (스페인 바르셀로나)" },
   stonegat_iccas: { en: "ICCAS 2025 (Incheon, Korea)", ko: "ICCAS 2025 (대한민국 인천)" },
   mambavisiontsm: { en: "ICEIC 2025 (Osaka, Japan)", ko: "ICEIC 2025 (일본 오사카)" },
-  wildfire_kiis: { en: "KIIS Fall Conference 2024 (Gangneung, Korea)", ko: "KIIS Fall Conference 2024 (대한민국 강릉)" },
-  "10202338": { en: "UR 2023 (Hawaii, USA)", ko: "UR 2023 (미국 하와이)" },
+  wildfire_kiis: { en: "KIIS 2024 (Gangneung, Korea)", ko: "KIIS 2024 (대한민국 강릉)" },
+  "10202338": { en: "UR 2023 (Honolulu, USA)", ko: "UR 2023 (미국 호놀룰루)" },
 };
 
 /** Publication months (1–12) for papers.bib entries that have no month field, by key. */
