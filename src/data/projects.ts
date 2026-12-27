@@ -3,12 +3,9 @@ import type { Localized } from "../i18n/ui";
 export interface ResearchProject {
   title: Localized;
   funder: Localized;
-  role: Localized;
   period: string;
   status: "ongoing" | "completed";
 }
-
-const PI: Localized = { en: "Principal Investigator", ko: "연구책임자" };
 
 /** Shown as a list on /projects, in this order. To add a project, add an entry here. */
 export const projects: ResearchProject[] = [
@@ -18,7 +15,6 @@ export const projects: ResearchProject[] = [
       ko: "멀티모달 비전 기반 행동 모방 AI 로봇 제어 생성 및 정밀도/정확도 고도화 시뮬레이션 솔루션 개발",
     },
     funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
-    role: PI,
     period: "2026.07 – 2026.12",
     status: "ongoing",
   },
@@ -28,7 +24,6 @@ export const projects: ResearchProject[] = [
       ko: "비전-언어 기반 다중 객체 추적에 관한 연구",
     },
     funder: { en: "Sungkonghoe University", ko: "성공회대학교" },
-    role: PI,
     period: "2025.09 – 2027.08",
     status: "ongoing",
   },
@@ -38,7 +33,6 @@ export const projects: ResearchProject[] = [
       ko: "영상 AI 기반 산업현장 작업자 위험상황 실시간 모니터링 기술",
     },
     funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
-    role: PI,
     period: "2024.07 – 2026.12",
     status: "ongoing",
   },
@@ -48,7 +42,6 @@ export const projects: ResearchProject[] = [
       ko: "행동 탐지의 실용화: 실시간 및 온라인 응용을 위한 2D CNN 활용",
     },
     funder: { en: "Sungkonghoe University", ko: "성공회대학교" },
-    role: PI,
     period: "2024.08 – 2025.07",
     status: "completed",
   },
@@ -58,7 +51,6 @@ export const projects: ResearchProject[] = [
       ko: "명의도용 사고방지를 위한 요소 기술 개발",
     },
     funder: { en: "SECUCHART GLOBAL Co., Ltd.", ko: "시큐차트글로벌(주)" },
-    role: PI,
     period: "2023.05 – 2023.12",
     status: "completed",
   },
@@ -68,7 +60,6 @@ export const projects: ResearchProject[] = [
       ko: "Temporal Shifted Transformer를 이용한 상황 인지 다중 물체 추적",
     },
     funder: { en: "Sungkonghoe University", ko: "성공회대학교" },
-    role: PI,
     period: "2022.08 – 2023.07",
     status: "completed",
   },
@@ -78,7 +69,6 @@ export const projects: ResearchProject[] = [
       ko: "포괄적 맥락 인식 기반 다중 물체 추적을 위한 AI 통합 기술 연구",
     },
     funder: { en: "Ministry of Science and ICT / NRF", ko: "과학기술정보통신부/한국연구재단" },
-    role: PI,
     period: "2022.03 – 2024.02",
     status: "completed",
   },

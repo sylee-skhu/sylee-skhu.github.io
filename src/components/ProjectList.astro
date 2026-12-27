@@ -17,9 +17,7 @@ const t = useTranslations(lang);
         <span class="project-period">{p.period.replace(/present/i, t("common.present"))}</span>
         <div>
           <h3 class="project-title">{pick(p.title, lang)}</h3>
-          <p class="project-meta">
-            {pick(p.funder, lang)} · {pick(p.role, lang)}
-          </p>
+          <p class="project-meta">{pick(p.funder, lang)}</p>
         </div>
       </li>
     ))
