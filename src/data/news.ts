@@ -14,6 +14,12 @@ export interface NewsItem {
  */
 export const news: NewsItem[] = [
   {
+    date: "2027-01-02",
+    type: "publication",
+    en: "“Unsupervised Segmentation of Social Behavior Using Inter-animal Relational Features” was accepted to Journal of Institute of Control, Robotics and Systems.",
+    ko: "「Unsupervised Segmentation of Social Behavior Using Inter-animal Relational Features」 논문이 제어·로봇·시스템학회 논문지에 게재 승인되었습니다.",
+  },
+  {
     date: "2026-12-26",
     type: "publication",
     en: "“SEDT: Spectrally Empowered Demoiréing Transformer With Window-Level Frequency-Domain Modulation” was accepted to IEEE Access.",

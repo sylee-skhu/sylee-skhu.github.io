@@ -11,6 +11,7 @@
  *   pdf      = {filename.pdf}   (file placed in /public/pdf/) or a full URL
  *   selected = {true}          (kept for reference; not shown separately)
  *   venue_ko = {한국어 이름}    (venue shown on Korean pages; omit if it has none)
+ *   status   = {accepted}      (accepted but not yet published; remove once published)
  *   preview  = {image.jpg}     (thumbnail in /src/assets/publications/)
  *
  * Venue names (journal / booktitle): the full official name without a leading
@@ -36,6 +37,8 @@ export interface Publication {
   volume?: string;
   number?: string;
   abstract?: string;
+  /** Accepted but not yet published. */
+  accepted: boolean;
   selected: boolean;
   preview?: string;
   links: { label: string; href: string }[];
@@ -238,6 +241,7 @@ function toPublication(e: BibEntry): Publication {
     volume: f.volume ? clean(f.volume) : undefined,
     number: f.number ? clean(f.number) : undefined,
     abstract: f.abstract ? clean(f.abstract) : undefined,
+    accepted: clean(f.status || "").toLowerCase() === "accepted",
     selected: clean(f.selected || "").toLowerCase() === "true",
     preview: f.preview ? clean(f.preview) : undefined,
     links: buildLinks(f),
@@ -256,6 +260,7 @@ function patentToPublication(p: Patent): Publication {
     venue: p.numbers,
     year,
     month: Object.keys(MONTHS).find((name) => MONTHS[name] === month),
+    accepted: false,
     selected: false,
     preview: p.preview,
     links: p.href ? [{ label: "Google Patents", href: p.href }] : [],

@@ -21,7 +21,8 @@ const meta = [
   pub.pubType === "patent" ? null : pub.year || null,
 ]
   .filter(Boolean)
-  .join(", ");
+  .join(", ")
+  .concat(pub.accepted ? ` · ${t("pub.accepted")}` : "");
 ---
 
 <article class="pub" data-pubtype={pub.pubType}>

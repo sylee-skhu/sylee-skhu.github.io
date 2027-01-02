@@ -65,7 +65,7 @@ const entries: Entry[] = [
     return paper(
       month ? `${p.year}-${String(month).padStart(2, "0")}` : String(p.year),
       p.title,
-      pick(venueNames[p.key] ?? p.venue, lang),
+      pick(venueNames[p.key] ?? p.venue, lang) + (p.accepted ? ` · ${t("pub.accepted")}` : ""),
       p.links[0]?.href,
     );
   }),
