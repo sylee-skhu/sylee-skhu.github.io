@@ -1,12 +1,16 @@
 export interface NewsItem {
   date: string; // YYYY-MM-DD
-  type: "publication" | "project" | "appointment" | "award";
+  type: "publication" | "patent" | "project" | "appointment" | "award";
   en: string;
   ko: string;
 }
 
 /**
  * Newest first. To add news, prepend an entry.
+ *
+ * Dates: papers use the day of the acceptance notice, appointments the day they
+ * take effect, and everything else (patents: the first grant) the first of the
+ * month. Leave an entry as it is when the work is published or changes later.
  *
  * Venue names: conferences are "ABBR YEAR (City, Country)"; journals are the
  * full official name with no leading "the" and no abbreviation. Korean text
@@ -78,6 +82,12 @@ export const news: NewsItem[] = [
     type: "publication",
     en: "“Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoiréing” was accepted to ICASSP 2026 (Barcelona, Spain).",
     ko: "「Empowering Transformers Spectrally: Towards Comprehensive Pattern Learning for Image Demoiréing」 논문이 ICASSP 2026 (스페인 바르셀로나)에 발표 논문으로 채택되었습니다.",
+  },
+  {
+    date: "2026-01-01",
+    type: "patent",
+    en: "The patent “Robot and Method for Controlling Thereof” was granted in the USA.",
+    ko: "「Robot and Method for Controlling Thereof」 특허가 미국에서 등록되었습니다.",
   },
   {
     date: "2025-09-26",
@@ -204,6 +214,12 @@ export const news: NewsItem[] = [
     type: "appointment",
     en: "Appointed Head of the Artificial Intelligence Major and Director of the Information and Communication Research Institute at Sungkonghoe University.",
     ko: "성공회대학교 인공지능전공주임, 정보통신연구소장으로 보직 발령되었습니다.",
+  },
+  {
+    date: "2021-12-01",
+    type: "patent",
+    en: "The patent “Method of Assisting Autonomous Vehicle and Apparatus Therefor” was granted in the USA.",
+    ko: "「Method of Assisting Autonomous Vehicle and Apparatus Therefor」 특허가 미국에서 등록되었습니다.",
   },
   {
     date: "2021-09-01",
