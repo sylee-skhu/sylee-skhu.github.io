@@ -16,7 +16,7 @@ export const projects: ResearchProject[] = [
     },
     funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
     period: "2026.07 – 2026.12",
-    status: "ongoing",
+    status: "completed",
   },
   {
     title: {
@@ -34,7 +34,7 @@ export const projects: ResearchProject[] = [
     },
     funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
     period: "2024.07 – 2026.12",
-    status: "ongoing",
+    status: "completed",
   },
   {
     title: {
