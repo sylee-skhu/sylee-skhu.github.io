@@ -114,11 +114,6 @@ export const phdPapersBefore = 2020;
  */
 export const timelinePapers: TimelinePaper[] = [
   {
-    date: "2026-12",
-    title: "SSRTrack: Single-Shot Referring Multi-Object Tracking",
-    venue: { en: "AAAI 2027 (Montreal, Canada) · Accepted", ko: "AAAI 2027 (캐나다 몬트리올) · 채택" },
-  },
-  {
     date: "2026-09",
     title: "Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery",
     venue: { en: "SCIS&ISIS 2026 (Tokyo, Japan) · Accepted", ko: "SCIS&ISIS 2026 (일본 도쿄) · 채택" },
@@ -189,6 +184,7 @@ export const timelinePapers: TimelinePaper[] = [
 
 /** Short venue names for papers.bib entries, by key. Without one, the venue in papers.bib is shown. */
 export const venueNames: Record<string, Localized> = {
+  ssrtrack: { en: "AAAI 2027 (Montreal, Canada)", ko: "AAAI 2027 (캐나다 몬트리올)" },
   social_behavior_ksc: { en: "KSC 2026 (Gyeongju, Korea)", ko: "KSC 2026 (대한민국 경주)" },
   sedt: { en: "ICASSP 2026 (Barcelona, Spain)", ko: "ICASSP 2026 (스페인 바르셀로나)" },
   stonegat_iccas: { en: "ICCAS 2025 (Incheon, Korea)", ko: "ICCAS 2025 (대한민국 인천)" },

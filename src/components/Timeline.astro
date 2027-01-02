@@ -1,6 +1,6 @@
 ---
 import { type Lang, type UIKey, useTranslations, pick } from "../i18n/ui";
-import { getPublications, monthIndex } from "../lib/bibtex";
+import { acceptedKey, getPublications, monthIndex } from "../lib/bibtex";
 import bibRaw from "../data/papers.bib?raw";
 import { patents } from "../data/patents";
 import { projects } from "../data/projects";
@@ -65,7 +65,7 @@ const entries: Entry[] = [
     return paper(
       month ? `${p.year}-${String(month).padStart(2, "0")}` : String(p.year),
       p.title,
-      pick(venueNames[p.key] ?? p.venue, lang) + (p.accepted ? ` · ${t("pub.accepted")}` : ""),
+      pick(venueNames[p.key] ?? p.venue, lang) + (p.accepted ? ` · ${t(acceptedKey(p))}` : ""),
       p.links[0]?.href,
     );
   }),

@@ -1,3 +1,16 @@
+@INPROCEEDINGS{ssrtrack,
+  pub_type={intl_conf},
+  author={Seongwon Lee and Seok Ryu and Sangyun Lee},
+  booktitle={AAAI Conference on Artificial Intelligence (AAAI)},
+  title={SSRTrack: Single-Shot Referring Multi-Object Tracking},
+  year={2027},
+  month={Feb},
+  status={accepted},
+  abstract={Referring multi-object tracking (RMOT) aims to track every object in a video that matches a given natural-language expression. In deployment, many expressions query the same video at once, and all must be answered online at a cost independent of their number. Prior methods pay a per-expression cost. A one-stage tracker re-runs its entire model on every expression, and a two-stage tracker rescores produced tracklets against each expression in a separate stage after tracking. We propose single-shot referring (SSR), a third paradigm in which one expression-agnostic tracking pass is shared by all expressions and each expression receives an online per-frame membership readout. SSR is the only paradigm that tracks in a single online pass yet answers every expression. A one-stage tracker forgoes the single pass, and a two-stage tracker forgoes the online decision. We instantiate SSR with SSRTrack, a family of five model scales that pair an expression-agnostic tracking trunk with a per-expression recurrent membership readout, where an added expression costs only a lightweight probe and readout per frame. At the expression load of an average Refer-KITTI v2 scene, SSRTrack spends less than 1% of the computation of a leading one-stage tracker. Across Refer-KITTI v1 and Refer-KITTI v2, it is the strongest online method, and on Refer-KITTI v1 it attains the best overall performance of any published method, in real time.},
+  selected={true},
+  preview={ssrtrack.png}
+}
+
 @ARTICLE{social_behavior_icros,
   pub_type={domestic_journal},
   author={Miso Kang and Sangyun Lee},
