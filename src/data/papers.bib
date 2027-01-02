@@ -50,6 +50,30 @@
   preview={social_behavior_ksc.png}
 }
 
+@INPROCEEDINGS{posture_isis,
+  pub_type={intl_conf},
+  author={Yun A Kim and Sungjun Hong and Sangyun Lee},
+  booktitle={Joint International Conference on Soft Computing and Intelligent Systems and International Symposium on Advanced Intelligent Systems (SCIS&ISIS)},
+  title={Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery},
+  year={2026},
+  month={Nov},
+  abstract={Open-vocabulary detection enables the localization of objects beyond a predefined category set through text queries. However, detection performance degrades substantially for posture-descriptive queries such as “standing person” compared to object-centric queries such as “person”. This work analyzes the phenomenon in YOLO-World by defining each posture through five phrasings including prenominal participle, postnominal participle, and sentential forms. We observe that the performance drop from an mAP of 0.611 to roughly 0.25 occurs consistently regardless of the phrasing, which suggests that the limitation arises from the grounding of posture concepts rather than from surface-level prompt phrasing. To address this, we construct a subset of three representative postures, namely stand, sit, and lie, from the AVA dataset by selecting only postures that are decidable from a single frame. We then fine-tune the detector on a single phrasing. The resulting model recovers comparable performance even when queried with phrasings unseen during training, demonstrating cross-phrasing generalization and indicating that it learns the posture concept itself rather than memorizing surface tokens. Furthermore, the original person detection performance is preserved after fine-tuning, and no improvement appears when the model is trained on object-centric queries alone, confirming that the gain stems from posture-level text supervision.},
+  preview={posture_isis.jpg}
+}
+
+@ARTICLE{stoneroad,
+  pub_type={domestic_journal},
+  author={Sungjun Hong and Sangyun Lee},
+  journal={Journal of Korean Institute of Communications and Information Sciences},
+  venue_ko={한국통신학회 논문지},
+  title={StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise},
+  year={2026},
+  month={Jul},
+  status={accepted},
+  abstract={Skeleton-based online action detection is trained and tested on clean skeletons from depth sensors, but in real use the skeletons come from a monocular pose estimator, and accuracy drops sharply. We study this deployment gap with StoneROAD. We first build a calibrated corruption benchmark including an evaluation protocol and two robustness metrics, with severities set from the measured error of a real estimator. Using it to diagnose three detectors, we find that joint jitter and missing joints are the main failure modes, and that clean accuracy does not predict robustness. We then show that the gap on a real estimator is not this additive noise but a systematic and pose-dependent domain shift between estimator and sensor skeletons. This shift is shared across estimators and is not removed by augmentation. We correct the shift with source-distribution pose alignment, a training-free method that needs no test label, and that raises three detectors by 11 to 17 points on two estimators.},
+  preview={stoneroad.png}
+}
+
 @INPROCEEDINGS{sedt,
   pub_type={intl_conf},
   author={Hong, Sungjun and Kwak, Seung Woo and Lee, Sangyun},
