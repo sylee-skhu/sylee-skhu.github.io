@@ -7,7 +7,7 @@ export interface ResearchProject {
   status: "ongoing" | "completed";
 }
 
-/** Shown as a list on /projects, in this order. To add a project, add an entry here. */
+/** Shown as a list on /projects, in this order: latest start first. To add a project, add an entry here. */
 export const projects: ResearchProject[] = [
   {
     title: {
@@ -29,20 +29,20 @@ export const projects: ResearchProject[] = [
   },
   {
     title: {
-      en: "Real-time Monitoring of Hazardous Situations for Industrial Workers using Video-based AI",
-      ko: "영상 AI 기반 산업현장 작업자 위험상황 실시간 모니터링 기술",
-    },
-    funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
-    period: "2024.07 – 2026.12",
-    status: "completed",
-  },
-  {
-    title: {
       en: "Making Action Detection Practical: Leveraging 2D CNNs for Real-Time and Online Applications",
       ko: "행동 탐지의 실용화: 실시간 및 온라인 응용을 위한 2D CNN 활용",
     },
     funder: { en: "Sungkonghoe University", ko: "성공회대학교" },
     period: "2024.08 – 2025.07",
+    status: "completed",
+  },
+  {
+    title: {
+      en: "Real-time Monitoring of Hazardous Situations for Industrial Workers using Video-based AI",
+      ko: "영상 AI 기반 산업현장 작업자 위험상황 실시간 모니터링 기술",
+    },
+    funder: { en: "Ministry of SMEs and Startups / TIPA", ko: "중소벤처기업부/중소기업기술정보진흥원" },
+    period: "2024.07 – 2026.12",
     status: "completed",
   },
   {

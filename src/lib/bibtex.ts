@@ -12,7 +12,13 @@
  *   selected = {true}          (kept for reference; not shown separately)
  *   venue_ko = {한국어 이름}    (venue shown on Korean pages; omit if it has none)
  *   status   = {accepted}      (accepted but not yet published; remove once published)
+ *   career   = {phd}           (milestone id in timeline.ts; lists the paper under that
+ *                              career on the timeline, even if published after it ended)
  *   preview  = {image.jpg}     (thumbnail in /src/assets/publications/)
+ *
+ * Dates (year / month): journals use the issue month; before that the online
+ * month, or the acceptance month with status = {accepted}. Conferences use the
+ * month they are held, with status = {accepted} until then.
  *
  * Venue names (journal / booktitle): the full official name without a leading
  * "The", year or edition number. Conferences end with "(ABBR)"; journals carry
@@ -40,6 +46,8 @@ export interface Publication {
   /** Accepted but not yet published. */
   accepted: boolean;
   selected: boolean;
+  /** Id of the timeline milestone the work belongs to. */
+  career?: string;
   preview?: string;
   links: { label: string; href: string }[];
 }
@@ -243,6 +251,7 @@ function toPublication(e: BibEntry): Publication {
     abstract: f.abstract ? clean(f.abstract) : undefined,
     accepted: clean(f.status || "").toLowerCase() === "accepted",
     selected: clean(f.selected || "").toLowerCase() === "true",
+    career: f.career ? clean(f.career) : undefined,
     preview: f.preview ? clean(f.preview) : undefined,
     links: buildLinks(f),
   };

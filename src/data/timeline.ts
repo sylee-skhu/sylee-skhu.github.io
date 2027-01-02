@@ -6,6 +6,7 @@ import type { Localized } from "../i18n/ui";
  * files do not cover belongs here. Dates are YYYY-MM.
  */
 export interface Milestone {
+  /** Papers and patents name this in `career` to be listed under the milestone. */
   id?: string;
   start: string;
   /** Last month, "present", or omitted for a one-off such as an award. */
@@ -15,6 +16,8 @@ export interface Milestone {
 
 export interface TimelinePaper {
   date: string;
+  /** Id of the milestone it is listed under, instead of its own year. */
+  career?: string;
   title: string;
   venue: Localized;
 }
@@ -105,9 +108,6 @@ export const milestones: Milestone[] = [
   },
 ];
 
-/** Papers from before this year are listed under the "phd" milestone, patents under "samsung". */
-export const phdPapersBefore = 2020;
-
 /**
  * Papers shown on the timeline but not on the research outputs page. An accepted
  * paper drops out of this list by itself once its title is in papers.bib.
@@ -115,26 +115,31 @@ export const phdPapersBefore = 2020;
 export const timelinePapers: TimelinePaper[] = [
   {
     date: "2017-10",
+    career: "phd",
     title: "Real-Time Tracking-by-Detection using Deep Learning for Mobile Vision Applications",
     venue: { en: "ISIS 2017 (Daegu, Korea)", ko: "ISIS 2017 (대한민국 대구)" },
   },
   {
     date: "2017-05",
+    career: "phd",
     title: "Semantic Segmentation Using Superpixel and Fully Convolutional Network",
     venue: { en: "ICROS 2017 (Sokcho, Korea)", ko: "ICROS 2017 (대한민국 속초)" },
   },
   {
     date: "2016-10",
+    career: "phd",
     title: "Control of Camera Optical Image Stabilization System using Command Shaping Techniques and Feedback Controller",
     venue: { en: "CICS 2016 (Danyang, Korea)", ko: "CICS 2016 (대한민국 단양)" },
   },
   {
     date: "2015-04",
+    career: "phd",
     title: "Design of Fuzzy Controller for Thermoelectric Cooling System using Condensed Water",
     venue: { en: "KIIS 2015 (Ansan, Korea)", ko: "KIIS 2015 (대한민국 안산)" },
   },
   {
     date: "2015-04",
+    career: "phd",
     title: "Circuit Modeling and Simulation for Thermoelectric Cooling System using Condensed Water",
     venue: {
       en: "Journal of Korean Institute of Intelligent Systems",
@@ -143,11 +148,13 @@ export const timelinePapers: TimelinePaper[] = [
   },
   {
     date: "2014-10",
+    career: "phd",
     title: "Cooling System Control Based on Fuzzy Look-Up Table Using Temperature Sensor",
     venue: { en: "KIIS 2014 (Gangneung, Korea)", ko: "KIIS 2014 (대한민국 강릉)" },
   },
   {
     date: "2014-08",
+    career: "phd",
     title: "Fuzzy Disturbance Observer based Multiple Sliding Surface Control of Nonlinear Systems with Mismatched Disturbance",
     venue: {
       en: "Journal of Korean Institute of Intelligent Systems",
@@ -156,6 +163,7 @@ export const timelinePapers: TimelinePaper[] = [
   },
   {
     date: "2013-12",
+    career: "phd",
     title: "Modeling of Dynamic Hysteresis Based on Takagi-Sugeno Fuzzy Duhem Model",
     venue: {
       en: "International Journal of Fuzzy Logic and Intelligent Systems",
@@ -164,6 +172,7 @@ export const timelinePapers: TimelinePaper[] = [
   },
   {
     date: "2013-11",
+    career: "phd",
     title: "Design of Dynamic Hysteresis Model based on T-S Fuzzy Duhem Model",
     venue: { en: "ISIS 2013 (Daejeon, Korea)", ko: "ISIS 2013 (대한민국 대전)" },
   },
@@ -179,11 +188,4 @@ export const venueNames: Record<string, Localized> = {
   mambavisiontsm: { en: "ICEIC 2025 (Osaka, Japan)", ko: "ICEIC 2025 (일본 오사카)" },
   wildfire_kiis: { en: "KIIS 2024 (Gangneung, Korea)", ko: "KIIS 2024 (대한민국 강릉)" },
   "10202338": { en: "UR 2023 (Honolulu, USA)", ko: "UR 2023 (미국 호놀룰루)" },
-};
-
-/** Publication months (1–12) for papers.bib entries that have no month field, by key. */
-export const paperMonths: Record<string, number> = {
-  RYU2024570: 6,
-  lee2022extended: 12,
-  LEE2017182: 9,
 };
