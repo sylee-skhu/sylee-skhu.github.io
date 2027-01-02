@@ -1,3 +1,16 @@
+@INPROCEEDINGS{ssrtrack,
+  pub_type={intl_conf},
+  author={Seongwon Lee and Seok Ryu and Sangyun Lee},
+  booktitle={AAAI Conference on Artificial Intelligence (AAAI)},
+  title={SSRTrack: Single-Shot Referring Multi-Object Tracking},
+  year={2027},
+  month={Feb},
+  status={accepted},
+  abstract={Referring multi-object tracking (RMOT) aims to track every object in a video that matches a given natural-language expression. In deployment, many expressions query the same video at once, and all must be answered online at a cost independent of their number. Prior methods pay a per-expression cost. A one-stage tracker re-runs its entire model on every expression, and a two-stage tracker rescores produced tracklets against each expression in a separate stage after tracking. We propose single-shot referring (SSR), a third paradigm in which one expression-agnostic tracking pass is shared by all expressions and each expression receives an online per-frame membership readout. SSR is the only paradigm that tracks in a single online pass yet answers every expression. A one-stage tracker forgoes the single pass, and a two-stage tracker forgoes the online decision. We instantiate SSR with SSRTrack, a family of five model scales that pair an expression-agnostic tracking trunk with a per-expression recurrent membership readout, where an added expression costs only a lightweight probe and readout per frame. At the expression load of an average Refer-KITTI v2 scene, SSRTrack spends less than 1% of the computation of a leading one-stage tracker. Across Refer-KITTI v1 and Refer-KITTI v2, it is the strongest online method, and on Refer-KITTI v1 it attains the best overall performance of any published method, in real time.},
+  selected={true},
+  preview={ssrtrack.png}
+}
+
 @ARTICLE{social_behavior_icros,
   pub_type={domestic_journal},
   author={Miso Kang and Sangyun Lee},
@@ -35,6 +48,30 @@
   month={Dec},
   abstract={사회적 행동을 영상에서 추출한 자세 궤적으로부터 비지도 학습으로 분할하는 기존 방법은 개체 단위의 움직임 특징에 의존하므로, 개체 사이에서 일어나는 상호작용의 구조를 포착하기 어렵다. 본 논문은 개체 간 거리와 그 변화량, 상대 방향, 추격의 비대칭성 등 개체 사이의 관계를 직접 기술하는 관계적 상호작용 특징을 설계하고, 이를 기존 비지도 행동 분할 파이프라인에 결합하는 방법을 제안한다. 공개 생쥐 사회적 상호작용 데이터셋에서 실험한 결과, 제안 특징을 결합한 군집화는 기본 특징만 사용한 경우보다 높은 조정 상호정보량을 기록하였으며 군집의 동질성과 순도 역시 높았다. 나아가 특징 중요도 분석에서 개체 간 접근을 기술하는 특징이 가장 높은 차원당 기여도를 보여, 개체 간 관계를 명시적으로 기술하는 특징 설계가 사회적 행동의 비지도 분할에 효과적임을 확인하였다.},
   preview={social_behavior_ksc.png}
+}
+
+@INPROCEEDINGS{posture_isis,
+  pub_type={intl_conf},
+  author={Yun A Kim and Sungjun Hong and Sangyun Lee},
+  booktitle={Joint International Conference on Soft Computing and Intelligent Systems and International Symposium on Advanced Intelligent Systems (SCIS&ISIS)},
+  title={Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery},
+  year={2026},
+  month={Nov},
+  abstract={Open-vocabulary detection enables the localization of objects beyond a predefined category set through text queries. However, detection performance degrades substantially for posture-descriptive queries such as “standing person” compared to object-centric queries such as “person”. This work analyzes the phenomenon in YOLO-World by defining each posture through five phrasings including prenominal participle, postnominal participle, and sentential forms. We observe that the performance drop from an mAP of 0.611 to roughly 0.25 occurs consistently regardless of the phrasing, which suggests that the limitation arises from the grounding of posture concepts rather than from surface-level prompt phrasing. To address this, we construct a subset of three representative postures, namely stand, sit, and lie, from the AVA dataset by selecting only postures that are decidable from a single frame. We then fine-tune the detector on a single phrasing. The resulting model recovers comparable performance even when queried with phrasings unseen during training, demonstrating cross-phrasing generalization and indicating that it learns the posture concept itself rather than memorizing surface tokens. Furthermore, the original person detection performance is preserved after fine-tuning, and no improvement appears when the model is trained on object-centric queries alone, confirming that the gain stems from posture-level text supervision.},
+  preview={posture_isis.jpg}
+}
+
+@ARTICLE{stoneroad,
+  pub_type={domestic_journal},
+  author={Sungjun Hong and Sangyun Lee},
+  journal={Journal of Korean Institute of Communications and Information Sciences},
+  venue_ko={한국통신학회 논문지},
+  title={StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise},
+  year={2026},
+  month={Jul},
+  status={accepted},
+  abstract={Skeleton-based online action detection is trained and tested on clean skeletons from depth sensors, but in real use the skeletons come from a monocular pose estimator, and accuracy drops sharply. We study this deployment gap with StoneROAD. We first build a calibrated corruption benchmark including an evaluation protocol and two robustness metrics, with severities set from the measured error of a real estimator. Using it to diagnose three detectors, we find that joint jitter and missing joints are the main failure modes, and that clean accuracy does not predict robustness. We then show that the gap on a real estimator is not this additive noise but a systematic and pose-dependent domain shift between estimator and sensor skeletons. This shift is shared across estimators and is not removed by augmentation. We correct the shift with source-distribution pose alignment, a training-free method that needs no test label, and that raises three detectors by 11 to 17 points on two estimators.},
+  preview={stoneroad.png}
 }
 
 @INPROCEEDINGS{sedt,

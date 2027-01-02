@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { Publication } from "../lib/bibtex";
+import { acceptedKey, type Publication } from "../lib/bibtex";
 import { getPublicationImage } from "../lib/images";
 import { selfName } from "../data/site";
 import { type Lang, useTranslations, pick, ui } from "../i18n/ui";
@@ -22,7 +22,7 @@ const meta = [
 ]
   .filter(Boolean)
   .join(", ")
-  .concat(pub.accepted ? ` · ${t("pub.accepted")}` : "");
+  .concat(pub.accepted ? ` · ${t(acceptedKey(pub))}` : "");
 ---
 
 <article class="pub" data-pubtype={pub.pubType}>

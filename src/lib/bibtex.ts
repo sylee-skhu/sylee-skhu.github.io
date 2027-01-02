@@ -283,6 +283,10 @@ export function getPublications(bib: string): Publication[] {
     .sort(newestFirst);
 }
 
+/** Label for an accepted paper: Korean words it differently for conferences. */
+export const acceptedKey = (p: Publication) =>
+  p.pubType.endsWith("_conf") ? "pub.acceptedConf" : "pub.accepted";
+
 /** Group publications by year (descending), preserving in-year order. */
 export function groupByYear(pubs: Publication[]): { year: number; items: Publication[] }[] {
   const groups = new Map<number, Publication[]>();

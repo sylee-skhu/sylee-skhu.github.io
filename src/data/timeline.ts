@@ -114,24 +114,6 @@ export const phdPapersBefore = 2020;
  */
 export const timelinePapers: TimelinePaper[] = [
   {
-    date: "2026-12",
-    title: "SSRTrack: Single-Shot Referring Multi-Object Tracking",
-    venue: { en: "AAAI 2027 (Montreal, Canada) · Accepted", ko: "AAAI 2027 (캐나다 몬트리올) · 채택" },
-  },
-  {
-    date: "2026-09",
-    title: "Posture Queries in Open-Vocabulary Detection: Phrasing-Invariant Failure and Recovery",
-    venue: { en: "SCIS&ISIS 2026 (Tokyo, Japan) · Accepted", ko: "SCIS&ISIS 2026 (일본 도쿄) · 채택" },
-  },
-  {
-    date: "2026-07",
-    title: "StoneROAD: A Study of Skeleton-aware Robust Online Action Detection under Pose-Estimation Noise",
-    venue: {
-      en: "Journal of Korean Institute of Communications and Information Sciences · Accepted",
-      ko: "한국통신학회 논문지 · 게재 승인",
-    },
-  },
-  {
     date: "2017-10",
     title: "Real-Time Tracking-by-Detection using Deep Learning for Mobile Vision Applications",
     venue: { en: "ISIS 2017 (Daegu, Korea)", ko: "ISIS 2017 (대한민국 대구)" },
@@ -189,7 +171,9 @@ export const timelinePapers: TimelinePaper[] = [
 
 /** Short venue names for papers.bib entries, by key. Without one, the venue in papers.bib is shown. */
 export const venueNames: Record<string, Localized> = {
+  ssrtrack: { en: "AAAI 2027 (Montreal, Canada)", ko: "AAAI 2027 (캐나다 몬트리올)" },
   social_behavior_ksc: { en: "KSC 2026 (Gyeongju, Korea)", ko: "KSC 2026 (대한민국 경주)" },
+  posture_isis: { en: "SCIS&ISIS 2026 (Tokyo, Japan)", ko: "SCIS&ISIS 2026 (일본 도쿄)" },
   sedt: { en: "ICASSP 2026 (Barcelona, Spain)", ko: "ICASSP 2026 (스페인 바르셀로나)" },
   stonegat_iccas: { en: "ICCAS 2025 (Incheon, Korea)", ko: "ICCAS 2025 (대한민국 인천)" },
   mambavisiontsm: { en: "ICEIC 2025 (Osaka, Japan)", ko: "ICEIC 2025 (일본 오사카)" },
